@@ -1,0 +1,15 @@
+{
+	"manifest_version": 3,
+	"name": "Categorizzazione chat Gemini",
+	"version": "1.0",
+	"description": "Colora e raggruppa le chat di Gemini tramite etichette nel titolo.",
+	"author": "Federico Boccaccio",
+	"homepage_url": "https://github.com/FedericoBoccaccioPersonale/",
+	"content_scripts": [{
+		"matches": ["https://gemini.google.com/*"],
+		"css": ["style.css"], 
+		"js": ["content.js"],
+		"run_at": "document_idle"
+	}],
+	"default_locale": "en"
+}

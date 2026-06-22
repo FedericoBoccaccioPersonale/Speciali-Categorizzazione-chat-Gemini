@@ -1,0 +1,80 @@
+﻿/* ==========================================================================
+TOOLTIP AGGIUNTO IN STILE MATERIAL DESIGN
+========================================================================== */
+/* Questo blocco definisce l'aspetto del tooltip personalizzato che 
+dovrebbe sostituire quello nativo di Google, permettendo di mostrare il nome 
+completo e di andare a capo per separare i metadati. */
+#gm-custom-tooltip
+{
+	position: fixed; 
+	display: none; /* Nascosto di default, mostrato via JS al passaggio del mouse */
+	background: #313131; /* Grigio scuro tipico del Material Design Dark */
+	color: #e3e3e3; 
+	padding: 6px 10px; 
+	border-radius: 4px; 
+	font-size: 12px; 
+	font-family: "Google Sans Text", Roboto, Arial, sans-serif; 
+	font-weight: 500; 
+	z-index: 999999; /* Livello altissimo per scavalcare i modali di Google */
+	pointer-events: none; /* Evita che il tooltip interferisca con i clic dell' utente */
+	white-space: pre-wrap; /* Permette al testo di andare a capo rispettando gli \n del JS */
+	line-height: 1.4; 
+	box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+	max-width: 350px; 
+	word-wrap: break-word;
+}
+
+/* Adattamento automatico se l' utente usa il tema chiaro di sistema/browser */
+@media (prefers-color-scheme: light)
+{
+	#gm-custom-tooltip
+	{ 
+		background: #616161; 
+		color: #ffffff; 
+	}
+}
+
+/* ==========================================================================
+REGOLE STATICHE PER L'EVIDENZIAZIONE DELLE CHAT NELLA BARRA LATERALE
+========================================================================== */
+/* Quando una chat ha l' attributo personalizzato data-gm-colored, le applichiamo 
+le variabili di colore dinamiche generate dallo script JS. */
+a[data-gm-colored="true"]
+{
+	background-color: var(--gm-bg) !important;
+	border-left: 4px solid var(--gm-color) !important;
+}
+
+/* Colora il testo della chat, ma ESCLUDE le icone SVG/Material 
+per non distruggere la grafica nativa dei pulsanti "Opzioni". */
+a[data-gm-colored="true"] *:not(mat-icon):not(svg):not([class*="icon"]):not([class*="symbol"]):not([fontIcon])
+{
+	color: var(--gm-color) !important;
+}
+
+/* Rimuove gli sfondi intermedi che Google applica ai div interni, per permettere 
+al colore di sfondo di essere visibile in modo omogeneo. */
+a[data-gm-colored="true"] div, a[data-gm-colored="true"] span, a[data-gm-colored="true"] p
+{
+	background-color: transparent !important;
+	background: transparent !important;
+}
+
+/* === STILE PER LA CHAT ATTIVA (SELEZIONATA) === */
+a[data-gm-colored="true"][data-gm-active="true"]
+{
+	border-left: 8px solid var(--gm-color) !important; /* Bordo più spesso per indicare la selezione */
+	/* Crea una delicata (?) sfumatura grigia che parte da sinistra, fondendosi col colore di sfondo */
+	background-image: linear-gradient(90deg, rgba(128,128,128,0.2) 0%, transparent 100%) !important;
+}
+
+/* Forza l'uso del Comic Sans (o font simili) e del corsivo grassetto sulla chat attualmente aperta.
+La proprietà font-variation-settings: normal serve a sconfiggere il blocco 
+dell' asse tipografico imposto dal font variabile "Google Sans Flex". */
+a[data-gm-colored="true"][data-gm-active="true"] *:not(mat-icon):not(svg):not([class*="icon"]):not([class*="symbol"]):not([fontIcon])
+{
+	font-family: "Comic Sans MS", "Comic Sans", "Marker Felt", cursive !important;
+	font-weight: bold !important;
+	font-style: italic !important;
+	font-variation-settings: normal !important;
+}

@@ -1,0 +1,9 @@
+﻿{
+  "filterAll": { "message": "♦ 🗂️ Tutti i gruppi ♦" },
+  "filterNone": { "message": "♦ ⛓️‍💥 Senza gruppo ♦" },
+  "renameNone": { "message": "Senza gruppo" },
+  "renameNew": { "message": "+ Nuovo gruppo..." },
+  "renamePlaceholder": { "message": "Nome nuovo gruppo" },
+  "colorText": { "message": "Testo" },
+  "colorBg": { "message": "Sfondo" }
+}
