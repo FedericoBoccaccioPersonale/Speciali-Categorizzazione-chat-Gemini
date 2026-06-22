@@ -7,7 +7,7 @@ https://federicoboccaccio.wordpress.com/categorizzazione-chat-gemini/
 Per l' istallazione e utilizzo vedi sotto.
 
 # Importante
-⚠️ I file "Source code (.zip)" e "Source code (.tar.gz)" sono generati automaticamente da GitHub. Considerato che l' estensione è compsta dai sorgenti stessi, scaricala pure così.
+⚠️ I file "Source code (.zip)" e "Source code (.tar.gz)" sono generati automaticamente da GitHub. Considerato che l' estensione è composta dai sorgenti stessi, scaricala pure così.
 
 # Informazioni
 Su GitHub c' è il repository principale, su GitLab è presente il suo clone per backup.
