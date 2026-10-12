@@ -78,3 +78,10 @@ a[data-gm-colored="true"][data-gm-active="true"] *:not(mat-icon):not(svg):not([c
 	font-style: italic !important;
 	font-variation-settings: normal !important;
 }
+
+
+/* Riga chat nascosta dal filtro di gruppo (link, pin e pulsante opzioni insieme) */
+[data-gm-nascosta="true"]
+{
+	display: none !important;
+}

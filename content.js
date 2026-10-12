@@ -38,6 +38,30 @@
 	// Disconnette eventuali observer precedenti per evitare loop infiniti durante i ricaricamenti caldi
 	if (window.__GEMINI_OBSERVER__) window.__GEMINI_OBSERVER__.disconnect();
 
+		// ==========================================================================
+	// 3b. INDIVIDUAZIONE DELLA RIGA COMPLETA DI UNA CHAT
+	// ==========================================================================
+	// Risale dal link della chat fino al contenitore piu' esterno che contiene soltanto quella chat.
+	// Comprende quindi anche i pulsanti fratelli del link (pin, opzioni), che altrimenti restano visibili.
+	function trovaRiga(link)
+	{
+		const selettoreLink = 'a[href*="/app/"], a[href*="/chat/"]';
+		const selettoreContenitore = 'ul, ol, nav, [role="list"], [role="navigation"], [role="listbox"], body';
+		const filtro = document.getElementById('gemini-group-filter');
+		let riga = link;
+		for (let livello = 0; livello < 6; livello++)
+		{
+			const padre = riga.parentElement;
+			if (!padre) break;
+			if (padre.matches(selettoreContenitore)) break;
+			if (padre.querySelectorAll(selettoreLink).length > 1) break;
+			if (filtro && padre.contains(filtro)) break;
+			riga = padre;
+			if (riga.tagName === 'LI') break;
+		}
+		return riga;
+	}
+
 	// ==========================================================================
 	// 4. CREAZIONE E POSIZIONAMENTO DELLA TENDINA DI FILTRAGGIO
 	// ==========================================================================
@@ -96,6 +120,9 @@
 
 		const links = document.querySelectorAll('a[href*="/app/"], a[href*="/chat/"]');
 		const el = insertDropdown();
+
+		// Ripristina tutte le righe nascoste al ciclo precedente: il filtro le rinasconde se necessario
+		document.querySelectorAll('[data-gm-nascosta]').forEach(riga => riga.removeAttribute('data-gm-nascosta'));
 		
 		// Estrapola l' ID della chat attualmente aperta dall'URL
 		const currentUrlClean = window.location.href.split('?')[0].split('#')[0];
@@ -109,7 +136,7 @@
 			if (!cleanKey) return;
 
 			// TRACKING DEL CLIC SUI 3 PUNTINI: Fondamentale per sapere quale chat l' utente vuole rinominare
-			const rowContainer = link.closest('li') || link.parentElement;
+			const rowContainer = trovaRiga(link);
 			if (rowContainer && !rowContainer.dataset.gmTracked)
 			{
 				rowContainer.dataset.gmTracked = "true";
@@ -257,6 +284,11 @@
 					if (mod) n.nodeValue = val;
 				}
 			}
+
+			// -- FASE D0: FILTRO PER GRUPPO --
+			// Nasconde l' intera riga (link + pin + pulsante opzioni), non il solo link
+			if (window.__GEMINI_ACTIVE_GROUP__ !== 'Tutti' && window.__GEMINI_ACTIVE_GROUP__ !== cached.group)
+				trovaRiga(link).setAttribute('data-gm-nascosta', 'true');
 
 			// -- FASE D: LO SPAZZINO E SETTING VARIABILI CSS --
 			// Assegna le variabili di colore in modo che il CSS globale possa agire.
@@ -432,7 +464,7 @@
 
 				// INSERIMENTO NEL DOM COME FRATELLO: 
 				// Lo metto *dopo* l' involucro di Google per evitare sovrapposizioni e rotture CSS
-				let containerToAppend = input.closest('.mdc-text-field') || input.closest('label');
+				let containerToAppend = input.closest('.title-input-row') || input.closest('gem-text-field') || input.closest('.mdc-text-field') || input.closest('label');
 				if (!containerToAppend) containerToAppend = input.parentElement;
 
 				if (containerToAppend && containerToAppend.parentNode)containerToAppend.insertAdjacentElement('afterend', uiWrap);
@@ -522,7 +554,7 @@
 			// OMETTE (HIDE) I GRUPPI NON SELEZIONATI DAL DOM
 			if (window.__GEMINI_ACTIVE_GROUP__ !== 'Tutti' && window.__GEMINI_ACTIVE_GROUP__ !== cachedVal.group)
 			{
-				dynamicCSS += `\n li:has(${selector}), ${selector} { display: none !important; }`;
+				//dynamicCSS += `\n li:has(${selector}), ${selector} { display: none !important; }`;
 				return;
 			}
 
